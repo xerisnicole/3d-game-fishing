@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://bmv11k5lo4oay"]
 
 [ext_resource type="PackedScene" uid="uid://d2qkd2efx5qps" path="res://assets/models/characters/glTF/Casual_Male.gltf" id="1_0mi71"]
+[ext_resource type="Script" uid="uid://dixhrd1jupqe0" path="res://scenes/npc/interaction_3d.gd" id="2_wi1ex"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x2a4d"]
+radius = 3.5
 
 [node name="Casual_Male" unique_id=1323201751 instance=ExtResource("1_0mi71")]
 
-[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(1890896451) index="0" unique_id=238108196]
+[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(1806585768) index="0" unique_id=145425963]
 bones/1/position = Vector3(0.2654247, 0.024662875, -0.04505539)
 bones/1/rotation = Quaternion(5.197531e-06, 0.70295197, 0.71123743, 5.3323706e-06)
 bones/2/position = Vector3(0.0034564112, 0.9652995, 0.098814875)
@@ -38,5 +42,18 @@ bones/21/position = Vector3(-0.26280168, 0.024662875, -0.045055628)
 bones/21/rotation = Quaternion(-5.6491463e-06, 0.7029519, 0.71123743, -4.997177e-06)
 bones/22/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=19652972]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1330888033]
 autoplay = &"Idle"
+
+[node name="NPCName" type="Label3D" parent="." index="2" unique_id=1028869277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5376048, 0)
+billboard = 1
+no_depth_test = true
+text = "Ken"
+font_size = 56
+
+[node name="Interaction3D" type="Area3D" parent="." index="3" unique_id=366351652]
+script = ExtResource("2_wi1ex")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction3D" index="0" unique_id=774680133]
+shape = SubResource("SphereShape3D_x2a4d")

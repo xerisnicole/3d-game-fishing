@@ -4,7 +4,7 @@
 
 [node name="OldClassy_Female" unique_id=1837969593 instance=ExtResource("1_hd66u")]
 
-[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(90156564) index="0" unique_id=728297321]
+[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(1135016915) index="0" unique_id=963953812]
 bones/1/position = Vector3(0.2654247, 0.024662875, -0.04505539)
 bones/1/rotation = Quaternion(5.197531e-06, 0.70295197, 0.71123743, 5.3323706e-06)
 bones/2/position = Vector3(0.0034564112, 0.9652995, 0.098814875)
@@ -38,5 +38,12 @@ bones/21/position = Vector3(-0.26280168, 0.024662875, -0.045055628)
 bones/21/rotation = Quaternion(-5.6491463e-06, 0.7029519, 0.71123743, -4.997177e-06)
 bones/22/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1188239216]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1448703074]
 autoplay = &"Idle"
+
+[node name="NPCName" type="Label3D" parent="." index="2" unique_id=1919131238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5376048, 0)
+billboard = 1
+no_depth_test = true
+text = "Cleng"
+font_size = 56

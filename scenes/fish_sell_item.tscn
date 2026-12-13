@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bqakr5edhenj3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3qqs"]
+bg_color = Color(0.7553619, 0.761617, 0.94171596, 1)
+
+[node name="FishSellItem" type="Button" unique_id=510685190]
+custom_minimum_size = Vector2(0, 45)
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -834.0
+offset_bottom = 45.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.20870978, 0.20871034, 0.20870996, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v3qqs")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=384301945]
+layout_mode = 1
+offset_right = 311.0
+offset_bottom = 23.0
+theme_override_constants/separation = 12
+
+[node name="QuantityLabel" type="Label" parent="HBoxContainer" unique_id=686236243]
+layout_mode = 2
+text = "x6"
+
+[node name="FishNameLabel" type="Label" parent="HBoxContainer" unique_id=460568601]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sea Cucumber "
+
+[node name="RarityLabel" type="Label" parent="HBoxContainer" unique_id=716930155]
+layout_mode = 2
+text = "(Common)"
+
+[node name="PriceLabel" type="Label" parent="HBoxContainer" unique_id=1284648079]
+layout_mode = 2
+text = "[5 Gold]"

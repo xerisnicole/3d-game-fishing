@@ -50,6 +50,7 @@ var move_speed : float = 0.0
 var freeflying : bool = false
 var inventory_open : bool = false
 var fishingStarted : bool = false
+var dialogue_open: bool = false
 
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
@@ -57,6 +58,7 @@ var fishingStarted : bool = false
 @onready var inventory: Panel = $"../UI/Inventory"
 @onready var fishing_rod: Node3D = $Head/Camera3D/FishingRod
 @onready var hotbar: HBoxContainer = %Hotbar
+@onready var hotbar_background: Panel = $"../UI/HotbarBackground"
 
 
 
@@ -89,8 +91,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				fishing_rod.stop_fishing()
 	
 	# Mouse capturing
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		capture_mouse()
+	if not dialogue_open and not inventory_open:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			capture_mouse()
+
 	if Input.is_key_pressed(KEY_ESCAPE):
 		release_mouse()
 	
@@ -110,6 +114,10 @@ func _process(delta: float) -> void:
 		toggle_inventory()
 
 func _physics_process(delta: float) -> void:
+	if dialogue_open:
+		velocity = Vector3.ZERO
+		return
+		
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)

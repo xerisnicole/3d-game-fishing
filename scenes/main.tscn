@@ -66,6 +66,10 @@
 [ext_resource type="FontFile" uid="uid://cu6xhkqj40w85" path="res://assets/font/Yellow Banana.otf" id="60_od4ux"]
 [ext_resource type="PackedScene" uid="uid://dks1t07yybrba" path="res://scenes/wind_sound.tscn" id="61_t5ykj"]
 [ext_resource type="PackedScene" uid="uid://dg4p6sk20cp5o" path="res://scenes/ocean_waves.tscn" id="62_e755i"]
+[ext_resource type="Script" uid="uid://c7ph48vkcgr47" path="res://scripts/gold_label.gd" id="63_r4e17"]
+[ext_resource type="Script" uid="uid://dhkig1e4040xb" path="res://scripts/npc_dialogue.gd" id="64_y57op"]
+[ext_resource type="Script" uid="uid://deghquq4n7g1h" path="res://scripts/fish_selling.gd" id="65_a82wo"]
+[ext_resource type="FontFile" uid="uid://dheddxg1rjck3" path="res://assets/font/Super Waffles.ttf" id="65_mlv25"]
 [ext_resource type="PackedScene" uid="uid://btq85360uoop0" path="res://scenes/vfx_fire.tscn" id="65_xhfw6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bar58"]
@@ -519,6 +523,52 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar58"]
+bg_color = Color(0.6390162, 0.6037999, 0.9920456, 0.9250001)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ft8ts"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa8ko"]
+bg_color = Color(0.9019608, 0.8784314, 0.92941177, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9515838, 0.93277603, 0.72650677, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1btv"]
+bg_color = Color(0.9035508, 0.87951505, 0.9303637, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.96439296, 0.63562334, 0.6355436, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nijsm"]
+bg_color = Color(0.75443214, 0.350931, 0.4535491, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [node name="Main" type="Node3D" unique_id=2001528076]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1574070685]
@@ -530,7 +580,6 @@ script = ExtResource("1_1epgm")
 sun_light = NodePath("../DirectionalLight3D")
 moon_light = NodePath("../Moonlight")
 world_environment = NodePath("../WorldEnvironment")
-time_speed_multiplier = 60.0
 
 [node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=2054907200]
 light_energy = 0.0
@@ -1520,6 +1569,254 @@ text = "Fish is biting...
 Press [E] to catch!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GoldLabel" type="Label" parent="UI" unique_id=396439104]
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 129.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.96476394, 0.837314, 0.462, 1)
+theme_override_font_sizes/font_size = 24
+text = "Gold: 0"
+script = ExtResource("63_r4e17")
+
+[node name="InteractionPrompt" type="Label" parent="UI" unique_id=1961895837 groups=["interaction_prompt"]]
+offset_left = 517.0
+offset_top = 467.0
+offset_right = 633.0
+offset_bottom = 512.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "F = Talk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NPCDialogue" type="Control" parent="UI" unique_id=1367806505 groups=["npc_dialogue"]]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -59.0
+offset_right = 20.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("64_y57op")
+
+[node name="DialoguePanel" type="Panel" parent="UI/NPCDialogue" unique_id=106848714]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -303.75
+offset_top = -140.0
+offset_right = 303.75
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar58")
+
+[node name="DialogueContent" type="VBoxContainer" parent="UI/NPCDialogue/DialoguePanel" unique_id=1233795392]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -146.5
+offset_top = -11.5
+offset_right = 146.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(20, 20)
+
+[node name="DialogueText" type="Label" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=1658849208]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Hey there! What would you like to do?"
+
+[node name="SellFishButton" type="Button" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=383351650]
+layout_mode = 2
+text = "Sell Fish"
+
+[node name="ExitButton" type="Button" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=730842859]
+layout_mode = 2
+text = "Exit"
+
+[node name="SellingPanel" type="Panel" parent="UI/NPCDialogue" unique_id=1265369495]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -548.0
+offset_right = 482.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ft8ts")
+script = ExtResource("65_a82wo")
+
+[node name="SellingContent" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel" unique_id=922102685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SellingTitle" type="Label" parent="UI/NPCDialogue/SellingPanel/SellingContent" unique_id=950405630]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9999911, 0.2499474, 0.42884606, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("65_mlv25")
+theme_override_font_sizes/font_size = 32
+text = "Choose fish to sell"
+
+[node name="SellingColumns" type="HBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent" unique_id=2109721979]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="InventoryPanel" type="PanelContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns" unique_id=1894676465]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wa8ko")
+
+[node name="InventoryContent" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/InventoryPanel" unique_id=248354590]
+layout_mode = 2
+
+[node name="InventoryTitle" type="Label" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/InventoryPanel/InventoryContent" unique_id=797993325]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28968993, 0.37761593, 0.65967876, 1)
+theme_override_fonts/font = ExtResource("65_mlv25")
+theme_override_font_sizes/font_size = 24
+text = "Your Fish"
+horizontal_alignment = 1
+
+[node name="FishList" type="ScrollContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/InventoryPanel/InventoryContent" unique_id=2029032695]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="FishContainer" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/InventoryPanel/InventoryContent/FishList" unique_id=2136371302]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SelectedPanel" type="PanelContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns" unique_id=994869562]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_u1btv")
+
+[node name="SelectedContent" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel" unique_id=750895419]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="TotalGoldLabel" type="Label" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent" unique_id=719643645]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.60784316, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("65_mlv25")
+theme_override_font_sizes/font_size = 24
+text = "Total: 0 Gold"
+horizontal_alignment = 1
+
+[node name="SelectedFishList" type="ScrollContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent" unique_id=158139528]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectedFishContainer" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent/SelectedFishList" unique_id=691239550]
+layout_mode = 2
+
+[node name="SellSelectedButton" type="Button" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent" unique_id=297853486]
+layout_mode = 2
+text = "Sell Selected"
+
+[node name="SellAllButton" type="Button" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent" unique_id=1872144234]
+layout_mode = 2
+text = "Sell All"
+
+[node name="BackButton" type="Button" parent="UI/NPCDialogue/SellingPanel/SellingContent/SellingColumns/SelectedPanel/SelectedContent" unique_id=1235922558]
+layout_mode = 2
+text = "Back"
+
+[node name="SellMessageLabel" type="Label" parent="UI/NPCDialogue/SellingPanel" unique_id=266920104]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.0
+offset_top = -22.5
+offset_right = 147.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.990426, 0.21596584, 0.17382434, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 32
+text = "Select a fish to sell!"
+
+[node name="SellAllConfirmation" type="Panel" parent="UI/NPCDialogue/SellingPanel" unique_id=1459759675]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -221.25
+offset_top = -108.375
+offset_right = 221.25
+offset_bottom = 108.375
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nijsm")
+
+[node name="ConfirmationContent" type="VBoxContainer" parent="UI/NPCDialogue/SellingPanel/SellAllConfirmation" unique_id=2036511271]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.5
+offset_top = -52.0
+offset_right = 139.5
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConfirmationLabel" type="Label" parent="UI/NPCDialogue/SellingPanel/SellAllConfirmation/ConfirmationContent" unique_id=1088888656]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 24
+text = "Continue selling all fish?"
+
+[node name="ConfirmButton" type="Button" parent="UI/NPCDialogue/SellingPanel/SellAllConfirmation/ConfirmationContent" unique_id=887164929]
+layout_mode = 2
+text = "Confirm"
+
+[node name="CancelButton" type="Button" parent="UI/NPCDialogue/SellingPanel/SellAllConfirmation/ConfirmationContent" unique_id=2050640252]
+layout_mode = 2
+text = "Cancel"
 
 [node name="Environment" type="Node3D" parent="." unique_id=459550575]
 

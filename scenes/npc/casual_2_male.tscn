@@ -4,7 +4,7 @@
 
 [node name="Casual2_Male" unique_id=954452455 instance=ExtResource("1_ksa3b")]
 
-[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(224387412) index="0" unique_id=1918519180]
+[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(555087608) index="0" unique_id=70314935]
 bones/1/position = Vector3(0.2654247, 0.024662875, -0.04505539)
 bones/1/rotation = Quaternion(5.197531e-06, 0.70295197, 0.71123743, 5.3323706e-06)
 bones/2/position = Vector3(0.0034564112, 0.9652995, 0.098814875)
@@ -38,5 +38,12 @@ bones/21/position = Vector3(-0.26280168, 0.024662875, -0.045055628)
 bones/21/rotation = Quaternion(-5.6491463e-06, 0.7029519, 0.71123743, -4.997177e-06)
 bones/22/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=2108155237]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1712920982]
 autoplay = &"Idle"
+
+[node name="NPCName" type="Label3D" parent="." index="2" unique_id=1363332635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4128323, 0)
+billboard = 1
+no_depth_test = true
+text = "Jerome"
+font_size = 56
