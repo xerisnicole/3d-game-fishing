@@ -2,8 +2,72 @@
 
 [ext_resource type="FontFile" uid="uid://dheddxg1rjck3" path="res://assets/font/Super Waffles.ttf" id="1_dberq"]
 [ext_resource type="Script" uid="uid://belrkfqtmfwl5" path="res://scripts/fish_journal.gd" id="1_qsq5t"]
+[ext_resource type="FontFile" uid="uid://cu6xhkqj40w85" path="res://assets/font/Yellow Banana.otf" id="2_ot4bk"]
 [ext_resource type="AudioStream" uid="uid://8ahkt36ad3t4" path="res://assets/soundfx/page_flip.mp3" id="3_pllgn"]
 [ext_resource type="AudioStream" uid="uid://d4khonf8yhsts" path="res://assets/soundfx/open_journal.mp3" id="4_vtwa4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0n4i4"]
+bg_color = Color(0.4, 0.25490198, 0.12941177, 0.9764706)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.27682787, 0.17044792, 0.078249, 0.9764706)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhy1x"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxw7i"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7qgd"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_auspq"]
+bg_color = Color(0.78431374, 0.42745098, 0.31764707, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35pl4"]
+bg_color = Color(0.5882353, 0.28235295, 0.19215687, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppmqs"]
+bg_color = Color(0.7019608, 0.36078432, 0.25882354, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86uh3"]
+bg_color = Color(0.78431374, 0.42745098, 0.31764707, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uoy2"]
+bg_color = Color(0.5882353, 0.28235295, 0.19215687, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61u58"]
+bg_color = Color(0.7019608, 0.36078432, 0.25882354, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="FishJournal" type="Control" unique_id=956423995 groups=["fish_journal"]]
 layout_mode = 3
@@ -36,15 +100,7 @@ offset_right = 500.0
 offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Background/Panel" unique_id=963694333]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.4, 0.25490198, 0.12941177, 0.9764706)
+theme_override_styles/panel = SubResource("StyleBoxFlat_0n4i4")
 
 [node name="Title" type="Label" parent="Background/Panel" unique_id=1857661634]
 layout_mode = 1
@@ -63,19 +119,24 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 3
 theme_override_constants/outline_size = 8
-theme_override_fonts/font = ExtResource("1_dberq")
+theme_override_fonts/font = ExtResource("2_ot4bk")
 theme_override_font_sizes/font_size = 32
 text = "Fish Collection Journal"
 
 [node name="CloseButton" type="Button" parent="Background/Panel" unique_id=956286]
 layout_mode = 0
-offset_left = 978.0
+offset_left = 966.0
 offset_top = -23.0
-offset_right = 1022.0
-offset_bottom = 24.0
+offset_right = 1031.0
+offset_bottom = 39.0
 theme_override_colors/font_color = Color(0.7330246, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.22223946, 0.13080496, 0.05565276, 1)
+theme_override_constants/outline_size = 15
 theme_override_fonts/font = ExtResource("1_dberq")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhy1x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bxw7i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m7qgd")
 text = " X "
 
 [node name="Content" type="VBoxContainer" parent="Background/Panel" unique_id=1799353042]
@@ -180,6 +241,9 @@ offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_auspq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_35pl4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ppmqs")
 text = "  ◀  "
 
 [node name="Label" type="Label" parent="Background/Panel/PreviousPageButton" unique_id=1270806293]
@@ -212,6 +276,9 @@ offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_86uh3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3uoy2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_61u58")
 text = "  ▶  "
 
 [node name="Label" type="Label" parent="Background/Panel/NextPageButton" unique_id=123452919]

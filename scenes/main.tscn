@@ -71,6 +71,7 @@
 [ext_resource type="Script" uid="uid://deghquq4n7g1h" path="res://scripts/fish_selling.gd" id="65_a82wo"]
 [ext_resource type="FontFile" uid="uid://dheddxg1rjck3" path="res://assets/font/Super Waffles.ttf" id="65_mlv25"]
 [ext_resource type="PackedScene" uid="uid://btq85360uoop0" path="res://scenes/vfx_fire.tscn" id="65_xhfw6"]
+[ext_resource type="Script" uid="uid://cdlylgtwttftv" path="res://scripts/boat_travel.gd" id="71_gdvew"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bar58"]
 sky_top_color = Color(0.3372549, 0.5254902, 0.70980394, 1)
@@ -568,6 +569,12 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oy7ap"]
+size = Vector3(4.1766357, 2.9146729, 2.1752167)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dnu2i"]
+size = Vector3(4.296631, 3.6235352, 2.7364502)
 
 [node name="Main" type="Node3D" unique_id=2001528076]
 
@@ -1571,25 +1578,68 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GoldLabel" type="Label" parent="UI" unique_id=396439104]
-offset_left = 9.0
-offset_top = 7.0
-offset_right = 129.0
-offset_bottom = 68.0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 130.0
+offset_bottom = 67.0
 theme_override_colors/font_color = Color(0.96476394, 0.837314, 0.462, 1)
+theme_override_fonts/font = ExtResource("60_od4ux")
 theme_override_font_sizes/font_size = 24
 text = "Gold: 0"
 script = ExtResource("63_r4e17")
 
 [node name="InteractionPrompt" type="Label" parent="UI" unique_id=1961895837 groups=["interaction_prompt"]]
-offset_left = 517.0
-offset_top = 467.0
-offset_right = 633.0
-offset_bottom = 512.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = 141.0
+offset_right = 82.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("60_od4ux")
 theme_override_font_sizes/font_size = 32
-text = "F = Talk"
+text = "F - to talk"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SellMessageLabel" type="Label" parent="UI" unique_id=266920104]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.5
+offset_top = -16.0
+offset_right = 164.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.990426, 0.21596584, 0.17382434, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 32
+text = "Select a fish to sell!"
+
+[node name="GoldEarnedLabel" type="Label" parent="UI" unique_id=13010143]
+visible = false
+offset_left = 129.0
+offset_top = 20.0
+offset_right = 179.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.56078434, 0.6862745, 0.5294118, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 24
+text = "+20"
 
 [node name="NPCDialogue" type="Control" parent="UI" unique_id=1367806505 groups=["npc_dialogue"]]
 visible = false
@@ -1610,6 +1660,7 @@ size_flags_vertical = 4
 script = ExtResource("64_y57op")
 
 [node name="DialoguePanel" type="Panel" parent="UI/NPCDialogue" unique_id=106848714]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -1640,15 +1691,18 @@ offset_transform_position = Vector2(20, 20)
 
 [node name="DialogueText" type="Label" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=1658849208]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
 theme_override_font_sizes/font_size = 24
-text = "Hey there! What would you like to do?"
+text = "Hey there! Would you like to sell your fish?"
 
 [node name="SellFishButton" type="Button" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=383351650]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
 text = "Sell Fish"
 
 [node name="ExitButton" type="Button" parent="UI/NPCDialogue/DialoguePanel/DialogueContent" unique_id=730842859]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
 text = "Exit"
 
 [node name="SellingPanel" type="Panel" parent="UI/NPCDialogue" unique_id=1265369495]
@@ -1753,27 +1807,6 @@ text = "Sell All"
 layout_mode = 2
 text = "Back"
 
-[node name="SellMessageLabel" type="Label" parent="UI/NPCDialogue/SellingPanel" unique_id=266920104]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -147.0
-offset_top = -22.5
-offset_right = 147.0
-offset_bottom = 22.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.990426, 0.21596584, 0.17382434, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("60_od4ux")
-theme_override_font_sizes/font_size = 32
-text = "Select a fish to sell!"
-
 [node name="SellAllConfirmation" type="Panel" parent="UI/NPCDialogue/SellingPanel" unique_id=1459759675]
 visible = false
 layout_mode = 1
@@ -1818,10 +1851,80 @@ text = "Confirm"
 layout_mode = 2
 text = "Cancel"
 
-[node name="Environment" type="Node3D" parent="." unique_id=459550575]
+[node name="JeromePanel" type="Panel" parent="UI/NPCDialogue" unique_id=2038291877]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -395.6875
+offset_top = -140.0
+offset_right = 395.6875
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar58")
 
-[node name="Boat" parent="." unique_id=849687501 instance=ExtResource("59_tm6hj")]
-transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 50.805145, -2.0365863, -118.4911)
+[node name="JeromeContent" type="VBoxContainer" parent="UI/NPCDialogue/JeromePanel" unique_id=1923702810]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -146.5
+offset_top = -11.5
+offset_right = 146.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(20, 20)
+
+[node name="JeromeDialogueText" type="Label" parent="UI/NPCDialogue/JeromePanel/JeromeContent" unique_id=1916951661]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 24
+text = "Would you like to pay 800 Gold to travel to the small island?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/NPCDialogue/JeromePanel/JeromeContent" unique_id=985467154]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="YesButton" type="Button" parent="UI/NPCDialogue/JeromePanel/JeromeContent/HBoxContainer" unique_id=304171421]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 24
+text = "YES"
+
+[node name="NoButton" type="Button" parent="UI/NPCDialogue/JeromePanel/JeromeContent/HBoxContainer" unique_id=283613328]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 24
+text = "NO"
+
+[node name="BoatInteractionPrompt" type="Label" parent="UI" unique_id=258159286]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = 144.0
+offset_right = 98.0
+offset_bottom = 183.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 32
+text = "F - to travel"
+
+[node name="Environment" type="Node3D" parent="." unique_id=459550575]
 
 [node name="ambient_sounds" type="Node3D" parent="." unique_id=858532791]
 
@@ -1850,3 +1953,30 @@ light_size = 0.276
 shadow_enabled = true
 omni_range = 12.103
 omni_attenuation = 1.412
+
+[node name="BoatDockingSpawns" type="Node" parent="." unique_id=1029628552]
+script = ExtResource("71_gdvew")
+
+[node name="HomeDockSpawn" type="Marker3D" parent="BoatDockingSpawns" unique_id=290390081]
+transform = Transform3D(-3.4979005, 0, -0.12121354, 0, 3.5000002, 0, 0.12121354, 0, -3.4979005, 50.805145, 1.3177032, -106.50929)
+
+[node name="IslandDockSpawn" type="Marker3D" parent="BoatDockingSpawns" unique_id=1039633356]
+transform = Transform3D(0.6130991, 0, -3.4458833, 0, 3.5000005, 0, 3.4458833, 0, 0.6130991, 181.45769, 1.2512228, -255.6348)
+
+[node name="Boat" parent="BoatDockingSpawns" unique_id=849687501 instance=ExtResource("59_tm6hj")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 50.805145, -2.0365863, -118.4911)
+
+[node name="HomeBoatArea" type="Area3D" parent="BoatDockingSpawns/Boat" unique_id=607056193]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatDockingSpawns/Boat/HomeBoatArea" unique_id=95974551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009338379, 0.9573364, 0.82012177)
+shape = SubResource("BoxShape3D_oy7ap")
+
+[node name="Boat2" parent="BoatDockingSpawns" unique_id=997622781 instance=ExtResource("59_tm6hj")]
+transform = Transform3D(0.63780373, 0, -3.4413965, 0, 3.500001, 0, 3.4413965, 0, 0.63780373, 170.82207, -2.0365863, -253.4026)
+
+[node name="IslandBoatArea" type="Area3D" parent="BoatDockingSpawns/Boat2" unique_id=879537695]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoatDockingSpawns/Boat2/IslandBoatArea" unique_id=806918601]
+transform = Transform3D(1.0000001, 0, 1.3709068e-06, 0, 0.99999267, 0, -1.3709068e-06, 0, 1.0000001, -0.12849045, 1.3117676, -0.86819077)
+shape = SubResource("BoxShape3D_dnu2i")

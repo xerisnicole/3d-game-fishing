@@ -6,6 +6,26 @@
 [ext_resource type="AudioStream" uid="uid://csasgdkcif538" path="res://assets/soundfx/bag_zipper.mp3" id="2_yyk2a"]
 [ext_resource type="FontFile" uid="uid://dheddxg1rjck3" path="res://assets/font/Super Waffles.ttf" id="3_ty45s"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ot4bk"]
+bg_color = Color(0.5281222, 0.60038817, 0.60038817, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wn16f"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g66e0"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u40n6"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
 [node name="Inventory" type="Panel" unique_id=1406583890]
 visible = false
 anchors_preset = 8
@@ -19,6 +39,7 @@ offset_right = 420.0
 offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ot4bk")
 script = ExtResource("1_qw0r6")
 
 [node name="InventorySFX" type="AudioStreamPlayer" parent="." unique_id=1452980734]
@@ -78,13 +99,18 @@ text = "[ Equip ]"
 [node name="CloseButton" type="Button" parent="." unique_id=1403813644]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 0
-offset_left = 820.0
-offset_top = -21.0
-offset_right = 880.0
-offset_bottom = 23.0
+offset_left = 808.0
+offset_top = -27.0
+offset_right = 887.0
+offset_bottom = 41.0
 theme_override_colors/font_color = Color(0.7127155, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_constants/outline_size = 15
 theme_override_fonts/font = ExtResource("3_ty45s")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_wn16f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g66e0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u40n6")
 text = "X"
 
 [node name="ItemHoverLabel" type="Label" parent="." unique_id=380932673]
@@ -92,4 +118,6 @@ visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_53g1v")
+theme_override_font_sizes/font_size = 24
 text = "Item Name"

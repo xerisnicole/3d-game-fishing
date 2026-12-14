@@ -24,6 +24,9 @@ func _ready() -> void:
 	print("SellingPanel inside tree: ", $SellingPanel.is_inside_tree())
 	
 func close_dialogue() -> void:
+	dialogue_panel.visible = true
+	selling_panel.visible = false
+	
 	visible = false
 	player.dialogue_open = false
 	player.capture_mouse()

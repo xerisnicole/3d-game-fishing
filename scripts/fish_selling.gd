@@ -6,11 +6,12 @@ extends Panel
 @onready var sell_selected_button: Button = $SellingContent/SellingColumns/SelectedPanel/SelectedContent/SellSelectedButton
 @onready var sell_all_button: Button = $SellingContent/SellingColumns/SelectedPanel/SelectedContent/SellAllButton
 @onready var back_button: Button = $SellingContent/SellingColumns/SelectedPanel/SelectedContent/BackButton
-@onready var sell_message_label: Label = $SellMessageLabel
+@onready var sell_message_label: Label = $"../../SellMessageLabel"
 @onready var sell_all_confirmation: Panel = $SellAllConfirmation
 @onready var confirmation_label: Label = $SellAllConfirmation/ConfirmationContent/ConfirmationLabel
 @onready var confirm_button: Button = $SellAllConfirmation/ConfirmationContent/ConfirmButton
 @onready var cancel_button: Button = $SellAllConfirmation/ConfirmationContent/CancelButton
+@onready var gold_earned_label: Label = $"../../GoldEarnedLabel"
 
 
 var inventory
@@ -26,7 +27,7 @@ func _ready() -> void:
 	back_button.pressed.connect(go_back)
 	
 	sell_message_label.modulate.a = 0.0
-	
+	gold_earned_label.visible = false
 	sell_all_confirmation.visible = false
 	
 	confirm_button.pressed.connect(confirm_sell_all)
@@ -191,6 +192,8 @@ func sell_selected_fish() -> void:
 	
 	var npc_dialogue = get_tree().get_first_node_in_group("npc_dialogue")
 	npc_dialogue.close_dialogue()
+	show_gold_earned(total_gold)
+	show_sell_message("Selling fish successful!")
 
 func sell_all_fish() -> void:
 	var total_gold = 0
@@ -271,6 +274,12 @@ func show_sell_message(message: String) -> void:
 	sell_message_label.visible = true
 	sell_message_label.modulate.a = 1.0
 	
+	# Change color depending on the message.
+	if message == "Selling fish successful!" or message == "All your fish are sold!":
+		sell_message_label.add_theme_color_override("font_color", Color("#8FAF87"))
+	else:
+		sell_message_label.remove_theme_color_override("font_color")
+	
 	var tween = create_tween()
 	tween.tween_interval(2.0)
 	tween.tween_property(sell_message_label, "modulate:a", 0.0, 0.5)
@@ -308,6 +317,47 @@ func confirm_sell_all() -> void:
 	refresh_selected_fish_list()
 	
 	print("Sold all fish! Earned ", total_gold, " Gold.")
+	
+	var npc_dialogue = get_tree().get_first_node_in_group("npc_dialogue")
+	npc_dialogue.close_dialogue()
+	show_gold_earned(total_gold)
+	show_sell_message("All your fish are sold!")
 
 func cancel_sell_all() -> void:
 	sell_all_confirmation.visible = false
+
+func show_gold_earned(amount: int) -> void:
+	gold_earned_label.text = "+" + str(amount)
+	gold_earned_label.visible = true
+	gold_earned_label.remove_theme_color_override("font_color")
+	
+	gold_earned_label.modulate.a = 1.0
+	gold_earned_label.scale = Vector2(0.7, 0.7)
+	
+	var original_position = gold_earned_label.position
+	
+	# Create the pop-up and floating animation.
+	var tween = create_tween().set_parallel(true)
+	
+	tween.tween_property(
+		gold_earned_label,
+		"scale",
+		Vector2(1.0, 1.0),
+		0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+	tween.tween_property(
+		gold_earned_label,
+		"position",
+		original_position + Vector2(0, -35),
+		1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	
+	tween.tween_property(
+		gold_earned_label,
+		"modulate:a",
+		0.0,
+		1.0)
+	
+	await tween.finished
+	
+	gold_earned_label.visible = false
+	gold_earned_label.position = original_position

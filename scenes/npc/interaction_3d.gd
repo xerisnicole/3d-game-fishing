@@ -42,6 +42,8 @@ func open_dialogue() -> void:
 	dialogue_open = true
 	interaction_prompt.visible = false
 	npc_dialogue.visible = true
+	npc_dialogue.dialogue_panel.visible = true
+	npc_dialogue.selling_panel.visible = false
 	
 	player.dialogue_open = true
 	player.velocity = Vector3.ZERO

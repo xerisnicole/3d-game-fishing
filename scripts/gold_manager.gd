@@ -2,7 +2,7 @@ extends Node
 
 signal gold_changed(new_amount: int)
 
-var gold: int = 0
+var gold: int = 1000
 
 func add_gold(amount: int) -> void:
 	if amount <= 0:

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://oheuwtkplpwn"]
 
 [ext_resource type="PackedScene" uid="uid://cbictg3cg7242" path="res://assets/models/characters/glTF/Casual2_Male.gltf" id="1_ksa3b"]
+[ext_resource type="Script" uid="uid://ealkn5f2y68y" path="res://scenes/npc/jerome_interaction.gd" id="2_pmi23"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dk144"]
+radius = 3.5
 
 [node name="Casual2_Male" unique_id=954452455 instance=ExtResource("1_ksa3b")]
 
@@ -47,3 +51,9 @@ billboard = 1
 no_depth_test = true
 text = "Jerome"
 font_size = 56
+
+[node name="Interaction3D" type="Area3D" parent="." index="3" unique_id=50777665]
+script = ExtResource("2_pmi23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction3D" index="0" unique_id=2082879303]
+shape = SubResource("SphereShape3D_dk144")
