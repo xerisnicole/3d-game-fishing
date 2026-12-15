@@ -1,0 +1,426 @@
+[gd_scene format=3 uid="uid://ds7vwlxojyei1"]
+
+[ext_resource type="Script" uid="uid://ddx3p3y4cu4de" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://cu6xhkqj40w85" path="res://assets/font/Yellow Banana.otf" id="2_bqqt6"]
+[ext_resource type="AudioStream" uid="uid://b1rwposcalpas" path="res://assets/music/capture_the_moment.mp3" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://bbgbcaswsa0ti" path="res://scripts/settings_panel.gd" id="2_wu84c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kpib"]
+bg_color = Color(0.50734264, 0.6330775, 0.5898105, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1022l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar58"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ft8ts"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ln24"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wu84c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1022l"]
+bg_color = Color(0.54004896, 0.5573358, 0.6591482, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bar58"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nijsm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_31fy0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wa8ko"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u1btv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13qli"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_27qwl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ol4l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i38pk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kispa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qutdi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6at14"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ae3d4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_00whs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnl2w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a1nd0"]
+
+[node name="MainMenu" type="Control" unique_id=1526138606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="MenuBackground" type="ColorRect" parent="." unique_id=1486998849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuWorld" type="SubViewportContainer" parent="." unique_id=2113229815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MenuWorld" unique_id=2086467531]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="MenuScene" type="Node3D" parent="MenuWorld/SubViewport" unique_id=874304868]
+
+[node name="MenuCamera" type="Camera3D" parent="MenuWorld/SubViewport/MenuScene" unique_id=1904755843]
+current = true
+
+[node name="MenuUI" type="Control" parent="." unique_id=713272636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsPanel" type="Panel" parent="MenuUI" unique_id=604531245]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15277778
+anchor_top = 0.18209876
+anchor_right = 0.84375
+anchor_bottom = 0.83179015
+offset_left = 18.0
+offset_right = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3kpib")
+script = ExtResource("2_wu84c")
+
+[node name="SettingsTitle" type="Label" parent="MenuUI/SettingsPanel" unique_id=1694341086]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -170.5
+offset_right = 98.0
+offset_bottom = -126.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+text = "SETTINGS"
+
+[node name="VolumeSettingsContainer" type="HBoxContainer" parent="MenuUI/SettingsPanel" unique_id=27600321]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0625
+offset_top = -88.0
+offset_right = 325.0625
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="VolumeLabelContainer" type="VBoxContainer" parent="MenuUI/SettingsPanel/VolumeSettingsContainer" unique_id=1771065866]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MasterVolumeLabel" type="Label" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/VolumeLabelContainer" unique_id=1102832521]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "Master Volume"
+
+[node name="MusicVolumeLabel" type="Label" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/VolumeLabelContainer" unique_id=1545204009]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "Music Volume"
+
+[node name="SFXVolumeLabel" type="Label" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/VolumeLabelContainer" unique_id=1509846132]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "SFX Volume"
+
+[node name="AmbientVolumeLabel" type="Label" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/VolumeLabelContainer" unique_id=2029461882]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "Ambient Volume"
+
+[node name="SliderContainer" type="VBoxContainer" parent="MenuUI/SettingsPanel/VolumeSettingsContainer" unique_id=799380797]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 36
+
+[node name="MasterVolumeSlider" type="HSlider" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/SliderContainer" unique_id=1521841829]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/SliderContainer" unique_id=1563366091]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="SFXVolumeSlider" type="HSlider" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/SliderContainer" unique_id=311586672]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="AmbientVolumeSlider" type="HSlider" parent="MenuUI/SettingsPanel/VolumeSettingsContainer/SliderContainer" unique_id=658339081]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="BackButton" type="Button" parent="MenuUI/SettingsPanel" unique_id=1217582697]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = 130.5
+offset_right = 34.0
+offset_bottom = 161.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1022l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bar58")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ft8ts")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_8ln24")
+text = "BACK"
+
+[node name="ControlsPanel" type="Panel" parent="MenuUI" unique_id=1736214374]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15277778
+anchor_top = 0.18209876
+anchor_right = 0.84375
+anchor_bottom = 0.83179015
+offset_left = 77.0
+offset_top = -37.0
+offset_right = -65.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3kpib")
+
+[node name="ControlsTitle" type="Label" parent="MenuUI/ControlsPanel" unique_id=198960891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.5
+offset_top = -189.5
+offset_right = 101.5
+offset_bottom = -145.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+text = "CONTROLS"
+
+[node name="ListContainer" type="HBoxContainer" parent="MenuUI/ControlsPanel" unique_id=1004152603]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = -86.5
+offset_right = 267.0
+offset_bottom = 86.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="ControlsList1" type="Label" parent="MenuUI/ControlsPanel/ListContainer" unique_id=686184703]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 4
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "WASD - Move
+SPACE - Jump
+HOLD SHIFT - Run
+I - Inventory
+E - Cast Fishing Rod"
+
+[node name="ControlsList2" type="Label" parent="MenuUI/ControlsPanel/ListContainer" unique_id=75311449]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 4
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+text = "F - Interact
+J - Fish Journal
+1 - Hotbar Slot 1
+2 - Hotbar Slot 2
+ESC - Escape Menu"
+
+[node name="BackButton" type="Button" parent="MenuUI/ControlsPanel" unique_id=885763708]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = 153.5
+offset_right = 34.0
+offset_bottom = 184.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1022l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bar58")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ft8ts")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_wu84c")
+text = "BACK"
+
+[node name="EscapePanel" type="Panel" parent="MenuUI" unique_id=538749637]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 335.0
+offset_top = 120.0
+offset_right = -326.0
+offset_bottom = -117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1022l")
+
+[node name="MenuButtons" type="VBoxContainer" parent="MenuUI/EscapePanel" unique_id=543621677]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -81.5
+offset_right = 74.0
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="EscapeMenuLabel" type="Label" parent="MenuUI/EscapePanel/MenuButtons" unique_id=2084619551]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.99999994, 0.8128066, 0.35826746, 1)
+theme_override_colors/font_outline_color = Color(0.21209751, 0.15594886, 0.51480377, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 56
+text = "GAME PAUSED"
+
+[node name="ResumeButton" type="Button" parent="MenuUI/EscapePanel/MenuButtons" unique_id=1543799651]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bar58")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_nijsm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_31fy0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_wa8ko")
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="MenuUI/EscapePanel/MenuButtons" unique_id=157979826]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u1btv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_13qli")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_27qwl")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_2ol4l")
+text = "SETTINGS"
+
+[node name="ControlsButton" type="Button" parent="MenuUI/EscapePanel/MenuButtons" unique_id=1553479505]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i38pk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kispa")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qutdi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_6at14")
+text = "CONTROLS"
+
+[node name="QuitButton" type="Button" parent="MenuUI/EscapePanel/MenuButtons" unique_id=1493719991]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ae3d4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_00whs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bnl2w")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a1nd0")
+text = "QUIT TO DESKTOP"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1256135533]
+stream = ExtResource("2_ekxnf")
+bus = &"Music"

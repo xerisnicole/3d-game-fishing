@@ -72,6 +72,7 @@
 [ext_resource type="FontFile" uid="uid://dheddxg1rjck3" path="res://assets/font/Super Waffles.ttf" id="65_mlv25"]
 [ext_resource type="PackedScene" uid="uid://btq85360uoop0" path="res://scenes/vfx_fire.tscn" id="65_xhfw6"]
 [ext_resource type="Script" uid="uid://cdlylgtwttftv" path="res://scripts/boat_travel.gd" id="71_gdvew"]
+[ext_resource type="PackedScene" uid="uid://ds7vwlxojyei1" path="res://scenes/main_menu.tscn" id="73_kjtvk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bar58"]
 sky_top_color = Color(0.3372549, 0.5254902, 0.70980394, 1)
@@ -505,17 +506,7 @@ size = Vector3(111.471954, 1.004, 82.06011)
 [sub_resource type="BoxShape3D" id="BoxShape3D_s4ff3"]
 size = Vector3(173.64944, 1.004, 122.68991)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kpib"]
-bg_color = Color(0, 0, 0, 0.5882353)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8, 0.8, 0.8, 0.5882353)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wu84c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1022l"]
 bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
@@ -575,6 +566,30 @@ size = Vector3(4.1766357, 2.9146729, 2.1752167)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dnu2i"]
 size = Vector3(4.296631, 3.6235352, 2.7364502)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kispa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6at14"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ae3d4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_00whs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnl2w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a1nd0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_76ojp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q737m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7786s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_psod8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yyv64"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r5wqt"]
 
 [node name="Main" type="Node3D" unique_id=2001528076]
 
@@ -840,9 +855,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18.2
 [node name="Dock1" parent="MainIsland" unique_id=1821260076 instance=ExtResource("53_o7ddy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.06381, -2.5376232, -104.149025)
 
-[node name="Dock2" parent="MainIsland" unique_id=1785268297 instance=ExtResource("53_o7ddy")]
-transform = Transform3D(-0.16099907, 0, 0.9869546, 0, 1, 0, -0.9869546, 0, -0.16099907, -85.87779, -2.5376232, -256.58932)
-
 [node name="WaypathSignage" type="CSGCombiner3D" parent="MainIsland" unique_id=344878480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -283.04843, 0, 7.785471)
 use_collision = true
@@ -968,6 +980,9 @@ material = SubResource("ShaderMaterial_80cue")
 
 [node name="SmallIsland" type="Node3D" parent="." unique_id=956242432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.263123, 0, -61.86192)
+
+[node name="Dock2" parent="SmallIsland" unique_id=1785268297 instance=ExtResource("53_o7ddy")]
+transform = Transform3D(-0.16099907, 0, 0.9869546, 0, 1, 0, -0.9869546, 0, -0.16099907, 122.69112, -2.5376232, -194.7274)
 
 [node name="Lighthouse" type="Node3D" parent="SmallIsland" unique_id=931586613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179.56644, 0, -164.31398)
@@ -1461,6 +1476,7 @@ transform = Transform3D(0.99999994, 0, -0.000112086535, 0, 1, 0, 0.000112086535,
 shape = SubResource("BoxShape3D_s4ff3")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1470500220]
+visible = false
 
 [node name="Inventory" parent="UI" unique_id=1406583890 instance=ExtResource("4_txyw0")]
 
@@ -1475,7 +1491,7 @@ offset_top = -90.0
 offset_right = 150.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_3kpib")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wu84c")
 
 [node name="Hotbar" type="HBoxContainer" parent="UI/HotbarBackground" unique_id=261514121]
 unique_name_in_owner = true
@@ -1980,3 +1996,91 @@ transform = Transform3D(0.63780373, 0, -3.4413965, 0, 3.500001, 0, 3.4413965, 0,
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BoatDockingSpawns/Boat2/IslandBoatArea" unique_id=806918601]
 transform = Transform3D(1.0000001, 0, 1.3709068e-06, 0, 0.99999267, 0, -1.3709068e-06, 0, 1.0000001, -0.12849045, 1.3117676, -0.86819077)
 shape = SubResource("BoxShape3D_dnu2i")
+
+[node name="MainMenu" parent="." unique_id=1526138606 instance=ExtResource("73_kjtvk")]
+
+[node name="MenuScene" parent="MainMenu/MenuWorld/SubViewport" parent_id_path=PackedInt32Array(1526138606, 2086467531) index="0" unique_id=874304868]
+transform = Transform3D(0.870613, 0, -0.49196854, 0, 1, 0, 0.49196854, 0, 0.870613, 0, 1.807075, 0)
+
+[node name="MenuCamera" parent="MainMenu/MenuWorld/SubViewport/MenuScene" index="0" unique_id=1904755843]
+transform = Transform3D(0.94210535, 0, 0.33531713, 0, 1, 0, -0.33531713, 0, 0.94210535, -2.5031, 0.5880163, -18.142902)
+
+[node name="GameTitle" type="Label" parent="MainMenu/MenuUI" parent_id_path=PackedInt32Array(1526138606, 713272636) index="0" unique_id=1100422134]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 61.0
+offset_right = 908.0
+offset_bottom = 241.0
+theme_override_colors/font_color = Color(0.84821886, 0.721268, 0.97693795, 1)
+theme_override_colors/font_outline_color = Color(0.4262314, 0.44672376, 0.8977666, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("65_mlv25")
+theme_override_font_sizes/font_size = 136
+text = "Bubbly Bay"
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainMenu/MenuUI" parent_id_path=PackedInt32Array(1526138606, 713272636) index="1" unique_id=1387429882]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 255.0
+offset_right = 330.0
+offset_bottom = 496.0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="MainMenu/MenuUI/MenuButtons" unique_id=541539240]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9393113, 0.79330987, 0.39909244, 1)
+theme_override_colors/font_pressed_color = Color(0.70980394, 0.3137255, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.5058824, 0.35686275, 1)
+theme_override_colors/font_outline_color = Color(0.56078434, 0.23137255, 0.11764706, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kispa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6at14")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ae3d4")
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="MainMenu/MenuUI/MenuButtons" unique_id=2027583015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.7921569, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.70980394, 0.3137255, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.5058824, 0.35686275, 1)
+theme_override_colors/font_outline_color = Color(0.56078434, 0.23137255, 0.11764706, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_00whs")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bnl2w")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a1nd0")
+text = "SETTINGS"
+
+[node name="ControlsButton" type="Button" parent="MainMenu/MenuUI/MenuButtons" unique_id=57144308]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.7921569, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.70980394, 0.3137255, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.5058824, 0.35686275, 1)
+theme_override_colors/font_outline_color = Color(0.56078434, 0.23137255, 0.11764706, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_76ojp")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_q737m")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7786s")
+text = "CONTROLS"
+
+[node name="ExitButton" type="Button" parent="MainMenu/MenuUI/MenuButtons" unique_id=542393309]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.7921569, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.70980394, 0.3137255, 0.17254902, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.5058824, 0.35686275, 1)
+theme_override_colors/font_outline_color = Color(0.56078434, 0.23137255, 0.11764706, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("60_od4ux")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_psod8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yyv64")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_r5wqt")
+text = "EXIT"
+
+[editable path="MainMenu"]
